@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#160c2a" />
+    <meta name="description" content="Leave a little celebration for the graduate." />
+    <title>A little something for your big day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="For the graduate">
+        <span class="brand-mark">✦</span>
+        <span data-i18n="brand">FOR YOUR BIG DAY</span>
+      </a>
+      <div class="top-actions">
+        <button class="lang-switch" id="languageToggle" type="button" aria-label="Switch language">العربية</button>
+        <button class="admin-link" id="adminOpen" type="button" data-i18n="graduateLogin">Graduate login</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">A MILESTONE WORTH CELEBRATING</span><span class="eyebrow-line"></span></div>
+        <h1 data-i18n="title">The next chapter<br /><em>looks good on you.</em></h1>
+        <p class="hero-copy" data-i18n="subtitle">A little corner of the universe for all the people cheering you on.</p>
+
+        <div class="countdown-card" aria-live="polite">
+          <div class="countdown-heading"><span class="pulse-dot"></span><span data-i18n="countdownLabel">THE BIG REVEAL IN</span></div>
+          <div class="countdown" id="countdown">
+            <div class="time-part"><strong id="days">—</strong><span data-i18n="days">DAYS</span></div><i>:</i>
+            <div class="time-part"><strong id="hours">—</strong><span data-i18n="hours">HOURS</span></div><i>:</i>
+            <div class="time-part"><strong id="minutes">—</strong><span data-i18n="minutes">MINS</span></div><i>:</i>
+            <div class="time-part"><strong id="seconds">—</strong><span data-i18n="seconds">SECS</span></div>
+          </div>
+          <p class="unlock-caption" id="unlockCaption">Graduation day is on its way ✨</p>
+        </div>
+      </section>
+
+      <section class="celebration" aria-label="Gifts for the graduate">
+        <div class="scene-stars" aria-hidden="true"><span>✦</span><span>✧</span><span>·</span><span>✦</span><span>✧</span><span>·</span><span>✦</span></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="scene-label"><span data-i18n="stageLabel">A STAGE FULL OF LOVE</span><span class="gift-count" id="giftCount">0</span></div>
+        <div class="gift-field" id="giftField" aria-live="polite"></div>
+        <div class="pedestal">
+          <div class="pedestal-top"><span class="cap-icon">✦</span><span data-i18n="pedestalLabel">CLASS OF <b>’27</b></span></div>
+          <div class="pedestal-face"></div><div class="pedestal-base"></div>
+        </div>
+        <div class="floor-glow"></div>
+      </section>
+
+      <section class="invite">
+        <div class="invite-copy">
+          <span class="invite-kicker" data-i18n="inviteKicker">MAKE IT PERSONAL</span>
+          <h2 data-i18n="inviteTitle">Send a little<br />celebration.</h2>
+          <p data-i18n="inviteText">Design a gift that feels like you. Your words stay a secret until graduation day.</p>
+        </div>
+        <button class="primary-button" id="designOpen" type="button">
+          <span data-i18n="designButton">Design &amp; leave a gift</span><span class="button-arrow">↗</span>
+        </button>
+      </section>
+      <footer><span data-i18n="footer">Made with love, for a moment that lasts.</span><span>✦</span></footer>
+    </main>
+
+    <div class="modal-backdrop" id="giftModal" hidden>
+      <section class="modal gift-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="close-button" data-close="giftModal" type="button" aria-label="Close">×</button>
+        <div class="modal-progress"><span class="progress-step active" data-step-dot="1"></span><span></span><span class="progress-step" data-step-dot="2"></span></div>
+        <div class="form-step" id="designStep">
+          <span class="modal-kicker" data-i18n="studioKicker">YOUR LITTLE MASTERPIECE</span>
+          <h2 id="modalTitle" data-i18n="studioTitle">Design your gift</h2>
+          <p class="modal-description" data-i18n="studioDescription">Pick the details. Keep the surprise.</p>
+          <div class="field-group">
+            <label data-i18n="shapeLabel">GIFT SHAPE</label>
+            <div class="choice-grid shapes">
+              <button class="choice shape-choice selected" data-shape="box" type="button"><span>▣</span><small data-i18n="shapeBox">Square box</small></button>
+              <button class="choice shape-choice" data-shape="cylinder" type="button"><span>▤</span><small data-i18n="shapeCylinder">Cylinder</small></button>
+              <button class="choice shape-choice" data-shape="cap" type="button"><span>♢</span><small data-i18n="shapeCap">Grad cap</small></button>
+              <button class="choice shape-choice" data-shape="envelope" type="button"><span>✉</span><small data-i18n="shapeEnvelope">Envelope</small></button>
+              <button class="choice shape-choice" data-shape="bouquet" type="button"><span>❀</span><small data-i18n="shapeBouquet">Bouquet</small></button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label data-i18n="wrapLabel">WRAP COLOR</label>
+            <div class="swatch-row">
+              <button class="swatch selected" data-color="royal" style="--swatch:#6941a5" aria-label="Royal purple" type="button"><span>Royal purple</span></button>
+              <button class="swatch" data-color="lavender" style="--swatch:#bd9de7" aria-label="Lavender" type="button"><span>Lavender</span></button>
+              <button class="swatch" data-color="pearl" style="--swatch:#eee9f2" aria-label="Pearl white" type="button"><span>Pearl</span></button>
+              <button class="swatch" data-color="midnight" style="--swatch:#211a2d" aria-label="Midnight black" type="button"><span>Midnight</span></button>
+              <button class="swatch" data-color="plum" style="--swatch:#481c52" aria-label="Deep plum" type="button"><span>Deep plum</span></button>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label data-i18n="ribbonLabel">RIBBON</label>
+              <div class="choice-pills">
+                <button class="pill selected" data-ribbon="gold" type="button" data-i18n="ribbonGold">Gold</button>
+                <button class="pill" data-ribbon="silver" type="button" data-i18n="ribbonSilver">Silver</button>
+                <button class="pill" data-ribbon="lavender" type="button" data-i18n="ribbonLavender">Lavender</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label data-i18n="stickerLabel">LITTLE TOPPER</label>
+              <select id="stickerSelect" aria-label="Gift topper">
+                <option value="star">✦ &nbsp; Star</option><option value="heart">♥ &nbsp; Heart</option><option value="scroll">▤ &nbsp; Graduation scroll</option><option value="sparkle">✧ &nbsp; Sparkle</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-actions"><button class="primary-button full" id="toMessage" type="button"><span data-i18n="nextButton">Add your secret note</span><span class="button-arrow">→</span></button></div>
+        </div>
+        <form class="form-step" id="messageStep" hidden>
+          <span class="modal-kicker" data-i18n="secretKicker">JUST BETWEEN US (FOR NOW)</span>
+          <h2 data-i18n="secretTitle">Leave a secret note</h2>
+          <p class="modal-description" data-i18n="secretDescription">Your name and message are hidden from everyone until graduation day.</p>
+          <label class="input-label" for="senderName" data-i18n="nameLabel">YOUR NAME</label>
+          <input id="senderName" name="name" maxlength="60" required autocomplete="name" placeholder="How should we sign it?" />
+          <label class="input-label" for="messageText" data-i18n="messageLabel">YOUR MESSAGE</label>
+          <textarea id="messageText" name="message" maxlength="500" required rows="5" placeholder="A few words for their next chapter..."></textarea>
+          <p class="privacy-note"><span>✦</span><span data-i18n="privacyNote">Only the graduate can read this, on or after graduation day.</span></p>
+          <p class="form-error" id="giftError" role="alert"></p>
+          <div class="modal-actions split"><button class="text-button" id="backToDesign" type="button" data-i18n="backButton">← Back to design</button><button class="primary-button" id="submitGift" type="submit"><span data-i18n="sendButton">Leave the gift</span><span class="button-arrow">↗</span></button></div>
+        </form>
+        <div class="success-state" id="successStep" hidden><div class="success-icon">✦</div><span class="modal-kicker" data-i18n="successKicker">IT’S BEEN LEFT WITH LOVE</span><h2 data-i18n="successTitle">Your gift is on the stage.</h2><p data-i18n="successText">Your words are safely tucked away for the big day.</p><button class="primary-button" data-close="giftModal" type="button" data-i18n="doneButton">Lovely, thank you</button></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="adminModal" hidden>
+      <section class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+        <button class="close-button" data-close="adminModal" type="button" aria-label="Close">×</button>
+        <span class="modal-kicker" data-i18n="graduateOnly">JUST FOR THE GRADUATE</span>
+        <h2 id="adminTitle" data-i18n="adminTitle">A note for you</h2>
+        <p class="modal-description" data-i18n="adminDescription">Sign in to see who’s cheering you on. Notes unlock on graduation day.</p>
+        <form id="adminForm">
+          <label class="input-label" for="adminEmail" data-i18n="emailLabel">EMAIL</label><input id="adminEmail" type="email" autocomplete="username" required placeholder="you@example.com" />
+          <label class="input-label" for="adminPassword" data-i18n="passwordLabel">PASSWORD</label><input id="adminPassword" type="password" autocomplete="current-password" required placeholder="••••••••••" />
+          <p class="form-error" id="adminError" role="alert"></p>
+          <button class="primary-button full" type="submit"><span data-i18n="signInButton">Sign in</span><span class="button-arrow">↗</span></button>
+        </form>
+        <div class="admin-gifts" id="adminGifts" hidden></div>
+      </section>
+    </div>
+
+    <div class="reveal-toast" id="revealToast" hidden></div>
+  </body>
+</html>
