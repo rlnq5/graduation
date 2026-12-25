@@ -36,4 +36,16 @@ In the repository settings, open **Pages**, select **Deploy from a branch**, cho
    <script type="module" src="./app.js"></script>
    ```
 
+### GitHub sign-in for the graduate
+
+The graduate login offers GitHub OAuth as well as email/password. In Supabase, enable the GitHub Auth provider and configure its callback URL (`https://<project-ref>.supabase.co/auth/v1/callback`) in the GitHub OAuth app. Add the deployed GitHub Pages URL to Supabase's allowed redirect URLs. After the graduate signs in with GitHub once, allow only the graduate's auth user in `graduate_admins`; for this deployment, verify the GitHub username is `rlnq5` before adding the matching UUID:
+
+```sql
+select id, raw_user_meta_data ->> 'user_name' as github_username
+from auth.users
+where raw_app_meta_data ->> 'provider' = 'github';
+```
+
+Insert only the verified graduate UUID into `public.graduate_admins`. Do not authorize users based on editable profile metadata inside client code.
+
 The database permits public reads of gift styling only. Secret rows can be selected only by the authenticated graduate after the database timestamp reaches `unlock_at`; the browser countdown is informational and is not a security control. Gift submissions are atomic, and the Edge Function stores HMACs (not raw IP addresses or browser tokens) for duplicate checks. The local browser marker is a convenience; resetting storage or changing browsers can bypass it, while the server-side token/IP uniqueness constraints provide the actual enforcement.

@@ -28,7 +28,8 @@ const translations = {
     successKicker: "IT’S BEEN LEFT WITH LOVE", successTitle: "Your gift is on the stage.", successText: "Your words are safely tucked away for the big day.",
     doneButton: "Lovely, thank you", graduateOnly: "JUST FOR THE GRADUATE", adminTitle: "A note for you",
     adminDescription: "Sign in to see who’s cheering you on. Notes unlock on graduation day.", emailLabel: "EMAIL", passwordLabel: "PASSWORD",
-    signInButton: "Sign in", adminSetupRequired: "Graduate login is not configured yet. Please try again later.",
+    signInButton: "Sign in", or: "OR", githubSignIn: "Continue with GitHub",
+    adminSetupRequired: "Graduate login is not configured yet. Please try again later.",
     adminUnlocked: "You’re in. Choose a gift on the stage to reveal its note.",
     signOutButton: "Sign out", alreadySent: "You’ve already left your gift from this browser. Thank you for being part of the celebration.",
     setupRequired: "Gift submissions are not configured yet. Please try again after the graduate connects Supabase.", genericError: "Something went wrong. Please try again.",
@@ -52,7 +53,8 @@ const translations = {
     successKicker: "تُركت بكل محبة", successTitle: "أصبحت هديتك على المنصة.", successText: "حُفظت كلماتك بأمان لليوم الكبير.",
     doneButton: "شكراً جزيلاً", graduateOnly: "للخريج فقط", adminTitle: "رسالة لك",
     adminDescription: "سجّل الدخول لترى من يحتفل بك. ستُفتح الرسائل يوم التخرج.", emailLabel: "البريد الإلكتروني", passwordLabel: "كلمة المرور",
-    signInButton: "تسجيل الدخول", adminSetupRequired: "لم يتم إعداد دخول الخريج بعد. يرجى المحاولة لاحقاً.",
+    signInButton: "تسجيل الدخول", or: "أو", githubSignIn: "المتابعة باستخدام GitHub",
+    adminSetupRequired: "لم يتم إعداد دخول الخريج بعد. يرجى المحاولة لاحقاً.",
     adminUnlocked: "تم الدخول. اختر هدية من المنصة لقراءة رسالتها.",
     signOutButton: "تسجيل الخروج", alreadySent: "لقد تركت هديتك من هذا المتصفح مسبقاً. شكراً لمشاركتك الاحتفال.",
     setupRequired: "لم يتم إعداد إرسال الهدايا بعد. يرجى المحاولة بعد ربط Supabase.", genericError: "حدث خطأ. يرجى المحاولة مرة أخرى.",
@@ -270,6 +272,27 @@ async function signInAdmin(event) {
   }
 }
 
+async function signInWithGitHub() {
+  $("#adminError").textContent = "";
+  if (!supabase) {
+    $("#adminError").textContent = text("adminSetupRequired");
+    return;
+  }
+  const button = $("#githubSignIn");
+  button.disabled = true;
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "github",
+      options: { redirectTo: window.location.href }
+    });
+    if (error) throw error;
+  } catch (error) {
+    console.error("GitHub sign-in failed:", error.message);
+    $("#adminError").textContent = text("signInError");
+    button.disabled = false;
+  }
+}
+
 async function renderAdminMessages() {
   if (!supabase) return;
   const { data: { session } } = await supabase.auth.getSession();
@@ -364,6 +387,7 @@ function bindEvents() {
   $("#backToDesign").addEventListener("click", () => showStep(1));
   $("#messageStep").addEventListener("submit", submitGift);
   $("#adminForm").addEventListener("submit", signInAdmin);
+  $("#githubSignIn").addEventListener("click", signInWithGitHub);
   $("#adminModal").addEventListener("click", async (event) => {
     if (!event.target.closest("[data-admin-signout]") || !supabase) return;
     const { error } = await supabase.auth.signOut();
